@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const k=require('../docs/player-profiles-v48.js');
+const s=[12,233,467,76,280,150,229,844,151,131,305,436,233,13,86,219,794];
+const o=[12,270,504,83,304,161,224,950,195,160,330,490,245,26,111,176,1078];
+const p=[6,'Erik|Neunhoeffer','G',12,'19:45',34,50,2,8,17,25,91,15,17,37,54,27,0,10,16,124,-7];
+const close=(a,b)=>assert.ok(a!==null&&Math.abs(a-b)<1e-8,`${a} !== ${b}`);
+const q=k.profile(p,s,o,true);
+assert.ok(q);
+close(k.minuteTotal(p,true),237);close(k.minuteTotal(p,false),19.75);
+close(q.pts40,40*91/237);close(q.ast40,40*15/237);close(q.to40,40*16/237);
+close(q.eff40,40*124/237);close(q.pf40,40*27/237);
+close(q.efg,(36+1)/58);close(q.ts,91/(2*(58+.44*25)));
+close(q.threeRate,8/58);close(q.ftr,25/58);close(q.twoPct,34/50);
+close(q.usage,40*(58+.44*25+16)/(237*((747+.44*229+219)/12)) *12); // equivalent per game exposure
+close(q.trb,40*54/(237*((436+490)/12)));
+assert.equal(k.safe(3,0),null);assert.equal(k.profile([],s,o,true),null);
+assert.equal(k.roleMetrics.guards[0],'astto');assert.equal(k.roleMetrics.bigs[0],'orb');
+const data={ligen:{probs:{table:[[559,12,4,8,8,844,950]]}},teamstat:{559:s},teamstatGegner:{559:o},spieler:{559:[p]}};
+assert.equal(k.validTeam(data,'559').ok,false,'partial player list must fail');
+data.spieler[559]=[p.slice()];data.spieler[559][0][11]=844;
+assert.equal(k.validTeam(data,'559').ok,true,'matching player total is accepted');
+console.log('OK: 4.8 Spieler-KPI-Berechnungen, Filterbasis und Konsistenzschutz geprüft');
