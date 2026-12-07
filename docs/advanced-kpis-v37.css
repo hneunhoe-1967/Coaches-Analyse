@@ -1,0 +1,12 @@
+/* Coaches Analyse 3.7 – integrated dark theme, responsive to iPad/Safari */
+.v37-panel{margin:2rem 0;padding:1.2rem;border:1px solid var(--line,#43617a);border-radius:14px;background:var(--surface,#0b1928);color:var(--text,#e8f0f8)}
+.v37-panel h2{margin:0 0 .45rem;font-size:1.55rem}.v37-sub,.v37-help{color:var(--muted,#bbc8d3);font-size:.85rem;line-height:1.6}.v37-status{border-left:3px solid #d5a35b;padding:.6rem .8rem;margin:1rem 0;background:rgba(255,255,255,.035);line-height:1.6}
+.v37-panel details{border:1px solid var(--line,#43617a);border-radius:10px;margin:1rem 0;padding:.85rem}
+.v37-panel summary{cursor:pointer;font-weight:650;font-size:1.03rem;padding:.3rem 0}
+.v37-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v37-panel table{width:100%;border-collapse:collapse;min-width:540px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.v37-panel th,.v37-panel td{border-bottom:1px solid rgba(160,184,207,.2);padding:.56rem .5rem;white-space:nowrap;text-align:right}
+.v37-panel th:first-child,.v37-panel td:first-child{text-align:left}.v37-panel tbody tr:hover{background:rgba(255,255,255,.04)}
+.v37-panel thead{color:#c4d6e5}.v37-controls{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.v37-controls label{display:flex;flex-direction:column;gap:.3rem}.v37-controls select{background:#12263a;color:inherit;border:1px solid #637e97;border-radius:6px;padding:.5rem}
+.v37-empty{padding:.75rem;color:#f0c58f}#v37-players table{min-width:950px}
