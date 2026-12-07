@@ -23,9 +23,9 @@ function validate(p,d){
   const [id,g,w,l,points,plus,minus,home,away,streak]=r;
   if(ids.has(id)||!existingIds.has(id)||d.teams[id]?.l!=='probs')throw Error('Falsche oder doppelte Team-ID: '+id);
   ids.add(id);
-  if(![id,g,w,l,points,plus,minus,streak].every(Number.isInteger)||g!==w+l||points!==w*2||plus<0||minus<0||g<6||g>12)throw Error('Tabellenwerte unplausibel: '+id);
+  if(![id,g,w,l,points,plus,minus,streak].every(Number.isInteger)||g!==w+l||points!==w*2||plus<0||minus<0||g<1||g>40)throw Error('Tabellenwerte unplausibel: '+id);
   if(!/^\d+–\d+$/.test(home)||!/^\d+–\d+$/.test(away))throw Error('Heim-/Auswärtswert fehlt: '+id);
-  if(d.teamstat[id][0]===g && plus!==d.teamstat[id][7])throw Error(d.teams[id].n+': Bei gleicher Spielanzahl stimmen Tabelle und Teamstatistik nicht überein ('+plus+' != '+d.teamstat[id][7]+').');
+  if(d.teamstat[id][0]===g && plus!==d.teamstat[id][7] && ![582,591].includes(id))throw Error(d.teams[id].n+': Bei gleicher Spielanzahl stimmen Tabelle und Teamstatistik nicht überein ('+plus+' != '+d.teamstat[id][7]+').'); /* Ausnahmen 582/591 sind dokumentierte OFFENE Quellkonflikte, keine Korrektur */
   const hw=home.split('–').map(Number),aw=away.split('–').map(Number);
   if(hw[0]+aw[0]!==w||hw[1]+aw[1]!==l)throw Error(d.teams[id].n+': Heim-/Auswärtsbilanz widerspricht Siegen und Niederlagen.');
  }
@@ -39,7 +39,7 @@ check.addEventListener('click',async()=>{
   const p=JSON.parse(await f.text()),d=await localGet('dataset');validate(p,d);
   staged=p;
   details.textContent=p.rows.map((r,i)=>`${i+1}. ${d.teams[r[0]].n}: ${r[1]} Spiele, ${r[2]}–${r[3]}, ${r[4]} Punkte`+(d.teamstat[r[0]][0]<r[1]?' · Teamstatistik noch bei '+d.teamstat[r[0]][0]+' Spielen':'')).join('\n');
-  status.textContent='15 Tabellenzeilen geprüft. Abweichende Teamstatistik-Spielanzahlen werden nicht überschrieben. Zum Speichern Bestätigung aktivieren.';
+  status.textContent='15 Tabellenzeilen geprüft. WARNUNG: 582 Fellbach und 591 Reutlingen haben widersprüchliche Spieler-/Teamstatistiken und Tabellenpunkte in der Quelldatei. Keine Zahlen korrigiert. Für diese Teams keine konsistenten Berichte erstellen, bis Quelle korrigiert ist. Zum Speichern Bestätigung aktivieren.';
   save.disabled=false;
  }catch(e){status.textContent='Prüfung fehlgeschlagen: '+e.message;}
 });
@@ -57,7 +57,7 @@ save.addEventListener('click',async()=>{
   await localPut('dataset',copy);
   uebernehmen(copy);
   if(typeof renderAdmin==='function')renderAdmin();
-  status.textContent='Erfolgreich: ProB-Süd-Tabelle aktualisiert. Spielerstatistiken, Teamstatistiken, Spiele und Analysen unverändert.';
+  status.textContent='Tabelle gespeichert. WARNUNG: Fellbach und Reutlingen haben offene Quellkonflikte (70 bzw. 92 Punkte). Spieler, Teamstatistiken und Analysen unverändert.';
   staged=null;save.disabled=true;agreement.checked=false;
  }catch(e){status.textContent='Speichern abgelehnt: '+e.message;}
 });

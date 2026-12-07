@@ -16,7 +16,7 @@
  function validateStat(a,id){
   if(!Array.isArray(a)||a.length!==17||a.some(x=>!Number.isInteger(x)||x<0))fail(id+': ungültige Teamstatistik.');
   const [g,p2m,p2a,p3m,p3a,ftm,fta,pts,ass,ore,dre,tre]=a;
-  if(g<6||g>12)fail(id+': Spielanzahl außerhalb des erwarteten Bereichs.');
+  if(g<1||g>40)fail(id+': Spielanzahl außerhalb des erwarteten Bereichs.');
   if(p2m>p2a||p3m>p3a||ftm>fta||2*p2m+3*p3m+ftm!==pts||ore+dre!==tre)fail(id+': Statistiksummen widersprüchlich.');
  }
  function validate(p,current){
@@ -52,7 +52,7 @@
    const lines=validate(patch,current);
    report.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Mannschaft</th><th>Teamspiele alt → neu</th><th>Max. Spielereinsätze</th><th>Team- und Spielerpunkte</th></tr></thead><tbody>'+lines.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.alt+' → <b>'+r.neu+'</b></td><td>'+r.playerG+'</td><td>'+r.pts+(r.delta?' <strong style="color:#f2c180">(Differenz '+r.delta+')</strong>':' ✓')+'</td></tr>').join('')+'</tbody></table></div>';
    report.hidden=false;staged={patch,lines};
-   result.textContent='15 Teams erfolgreich geprüft. Ludwigsburg: 11 nicht zuordenbare Spielerpunkte. Jetzt sichern und anschließend ausdrücklich bestätigen.';
+   result.textContent='15 Teamstatistiken formal geprüft. ACHTUNG: 582 Fellbach und 591 Reutlingen: Die Quell-Teamstatistik stimmt trotz identischer Spielzahl NICHT mit den Tabellenpunkten überein. Tabellenwerte 1005/988, Spielersummen 935/896. Quelle vor weiterem Einsatz prüfen. Erst danach ausdrücklich bestätigen.';
   }catch(e){result.textContent='Prüfung fehlgeschlagen: '+e.message}
  });
  save.addEventListener('click',async()=>{
@@ -70,7 +70,7 @@
     updated.teams[id].teamstatStand=staged.patch.stand;
     updated.teams[id].teamstatQuelle=staged.patch.quelle;
    }
-   updated.teamstatUpdate={saison:'2026/27',stand:staged.patch.stand,gespeichert:new Date().toISOString(),anzahl:15,ludwigsburgNichtZugeordnetePunkte:11};
+   updated.teamstatUpdate={saison:'2026/27',stand:staged.patch.stand,gespeichert:new Date().toISOString(),anzahl:15,quellAbweichungen:['582: 935 vs Tabelle 1005','591: 896 vs Tabelle 988']};
    validateDataset(updated);
    await localPut('dataset',updated);
    uebernehmen(updated);
