@@ -1,53 +1,27 @@
-COACHES-ANALYSE VERSION 4.8 — Spielerprofile / Advanced KPI Erweiterung
-======================================================================
-Voraussetzung: Version 3.7 mit docs/advanced-kpis-v37.js ist installiert.
-Version 4.8 springt bewusst auf die gewünschte Versionsnummer.
+Coaches-Analyse 4.9 — KPI-Info-Popups
 
-1. VOR DER INSTALLATION: In der App unter Daten → Daten exportieren eine lokale
-   JSON-Sicherung anlegen und die Datei in iCloud Drive oder "Auf meinem iPad"
-   aufbewahren. Nicht die Safari-Website-Daten löschen.
-2. ZIP in Codespaces in .github/workflows hochladen.
-3. Terminal:
+Voraussetzungen: Version 4.8 inklusive Advanced KPIs 3.7.
+Installiert ausschließlich die Oberfläche, ohne lokale IndexedDB-Daten zu verändern.
 
+1. ZIP nach .github/workflows/ hochladen.
+2. Terminal:
 cd /workspaces/Coaches-Analyse
-unzip -o .github/workflows/Coaches-Analyse-v4-8-Spielerprofile.zip
-python scripts/install_v48.py
-node --check docs/player-profiles-v48.js
-node tests/test_v48.js
-
-4. Wenn alle Tests erfolgreich sind:
-
+unzip -o .github/workflows/Coaches-Analyse-v4-9-KPI-Info.zip
+python scripts/install_v49.py
+node --check docs/kpi-help-v49.js
+node tests/test_v49.js
+3. Nach erfolgreichen Tests:
 git status --short
 git add -A
-git commit -m "Coaches-Analyse 4.8 Spielerprofile und KPI-Ranglisten"
+git commit -m "Coaches-Analyse 4.9 KPI-Hilfe"
 git pull --rebase origin main
 git push origin main
 
-5. GitHub Pages nach Abschluss des Deployments neu laden.
-   Vergleichsstatistik → ProB Süd → eigenes Team und Gegner wählen.
-   Dort erscheint „Spielerprofile · Version 4.8“.
+Ergebnis: Info-i bei KPI-Überschriften in Advanced-Teamvergleich, Ligatabelle,
+Spieleranalyse 3.7, Spieler-Ranglisten 4.8, Rollen-Spielerprofilen und im
+klassischen Teamvergleich, wo der KPI-Name eindeutig erkannt wird.
+Tippen öffnet Popup mit Erklärung, Formel und Grenzen. Schließen per Button,
+Escape oder Tippen außerhalb. Kein Netzwerkzugriff. Kein Datenimport.
 
-ENTHALTENE NEUERUNGEN
-- 22 sortierbare Spieler-KPIs, darunter TS%, eFG%, AST/TO, 3PAr, FTr,
-  Punkte/40, Assists/40, Turnovers/40, Rebounds/40, Effizienz/40,
-  Fouls/40, STL%, BLK%, ORB%, DRB%, TRB% und Usage.
-- Filter nach Spieleinsatz (1/3/5/8) und Minuten pro Spiel (0/10/15/20).
-- Spielerprofil (Button in der Tabelle) mit umschaltbaren Rollenansichten.
-- TS%-/Usage-Diagramm; Vergleichslinien basieren auf dem Mittel der
-  gefilterten Ligaspieler ohne automatische Positionszuordnung.
-- Datenkonsistenz: Berechnungen gesperrt bei Unterschieden zwischen
-  Spielerpunkten, Teampunkten und Tabelle. Ohne Gegnerstatistik fehlen
-  lediglich die gegnerabhängigen Prozentsätze; Basis-KPIs bleiben verfügbar.
-- CSV-Minuten sind bereits Minuten/Spiel; die App multipliziert korrekt
-  mit der Zahl der Einsätze. Historische Basiskader enthalten Gesamtminuten.
-- Die Erweiterung verändert keine IndexedDB-Daten oder Team-/Spieldaten.
-
-EINSCHRÄNKUNGEN
-- USG%, AST%, STL%, BLK% und Reboundraten sind Schätzungen. Es liegen
-  weder echte Ballbesitze noch alle Teamwerte während der Spielerzeit vor.
-- Bei Reutlingen und Fellbach sind Sekunden und Plus/Minus aus dem
-  nachgetragenen Spiel teilweise unbekannt und werden nicht erfunden.
-- Rollenansicht ist ein manuell gewählter Blickwinkel; die importierten
-  Kader besitzen häufig keine verlässliche Positionsangabe.
-- Die Oberfläche benötigt einen vollständigen, konsistenten lokalen
-  ProB-Süd-Datenstand. GitHub-Pages-Ausgangsdaten allein können veraltet sein.
+Prüfhinweis: Installation und JavaScript-Modultests werden automatisiert getestet;
+die interaktive Safari-Darstellung anschließend auf dem iPad kontrollieren.
