@@ -5,7 +5,7 @@
  if(!host)return;
  const panel=document.createElement('section');
  panel.id='v36-audit';panel.className='v36-audit';
- panel.innerHTML='<h3>Datenprüfung · Version 4.8</h3>'+
+ panel.innerHTML='<h3>Datenprüfung · Version 4.9</h3>'+
  '<p>Prüft den <strong>lokal in diesem Safari gespeicherten</strong> Datenbestand. Die veröffentlichten GitHub-Ausgangsdaten und deine manuellen Importe sind getrennte Datenstände. Diese Prüfung schreibt und importiert nichts.</p>'+
  '<div class="v36-actions"><button type="button" id="v36-check">15 ProB-Süd-Teams prüfen</button><button type="button" id="v36-show-local">Gespeicherten Datenstand anzeigen</button></div>'+
  '<p id="v36-status" role="status" aria-live="polite">Noch nicht geprüft.</p><div id="v36-result"></div>'+
@@ -65,9 +65,9 @@
  // Explicit display of installed program version, not of the dated baseline dataset.
  function setVersion(){
   for(const e of document.querySelectorAll('.h35-version,.h34-version')){
-    e.textContent='Version 3.6 · Teamprüfung · Scouting · Coach-Ziele';
+    e.textContent='Version 4.9 · Advanced KPIs · Spielerprofile · KPI-Hilfe';
   }
-  const title=document.getElementById('admin-title');if(title)title.textContent='Datenverwaltung · Version 3.6';
+  const title=document.getElementById('admin-title');if(title)title.textContent='Datenverwaltung · Version 4.9';
  }
  setVersion();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setVersion,{once:true});
 })();
