@@ -145,7 +145,7 @@ function render(){
 function init(){
  const base=$('advanced-v37');if(!base||$('player-profiles-v48'))return;
  const host=doc.createElement('section');host.id='player-profiles-v48';host.className='v48-panel';host.hidden=true;
- host.innerHTML='<h2>Spielerprofile · Version 4.8</h2><p class="v48-note">Spielerentwicklung, Scouting und individuell sortierbare ProB-Süd-Rangliste</p>'+
+ host.innerHTML='<h2>Spielerprofile · Version 4.10</h2><p class="v48-note">Spielerentwicklung, Scouting und individuell sortierbare ProB-Süd-Rangliste</p>'+
  '<div class="v48-controls"><label>Mannschaft <select id="v48-team"></select></label><label>Sortieren nach <select id="v48-sort">'+Object.entries(metrics).map(([k,v])=>'<option value="'+k+'"'+(k==='ts'?' selected':'')+'>'+escapeHTML(v[0])+'</option>').join('')+'</select></label><label>Mindestens Spiele <select id="v48-games"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option></select></label><label>Mindestens Minuten/Sp. <select id="v48-minutes"><option value="0">0</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option></select></label></div>'+
  '<p id="v48-status" role="status" class="v48-note"></p><div id="v48-table"></div>'+
  '<details open><summary>Spielerprofil nach Aufgabenbereich</summary><div class="v48-controls"><label>Rollenansicht <select id="v48-role"><option value="guards">Guards</option><option value="wings">Forwards / Wings</option><option value="bigs">Center / Bigs</option></select></label></div><div id="v48-detail"></div></details>'+

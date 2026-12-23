@@ -18,13 +18,13 @@ function ensureHero(){
   const h34=q('h34-hero');
   if(h34){
     h34.classList.add('h35-hero');
-    const ver=qs('.h34-version',h34); if(ver) ver.textContent='Version 3.6 · Vergleich · Report · Teamprüfung';
+    const ver=qs('.h34-version',h34); if(ver) ver.textContent='Version 4.10 · Vergleich · Report · Teamprüfung';
     return h34;
   }
   if(q('h35-hero')) return q('h35-hero');
   const wrap=document.createElement('section');
   wrap.id='h35-hero'; wrap.className='h35-hero'; wrap.setAttribute('aria-label','Henriks Analyse-App für Coaches');
-  wrap.innerHTML=`<div class="h35-copy"><div class="h35-kicker">Basketball · Daten · Scouting</div><h1>Henriks <span>Analyse-App</span> für Coaches</h1><p>Aktuell: Gegner-Scouting für die BARMER 2. Basketball Bundesliga</p><p class="h35-version">Version 3.6 · Vergleich · Report · Teamprüfung</p></div><div class="h35-art" role="img" aria-label="Basketball, Taktik und Statistiken"></div>`;
+  wrap.innerHTML=`<div class="h35-copy"><div class="h35-kicker">Basketball · Daten · Scouting</div><h1>Henriks <span>Analyse-App</span> für Coaches</h1><p>Aktuell: Gegner-Scouting für die BARMER 2. Basketball Bundesliga</p><p class="h35-version">Version 4.10 · Vergleich · Report · Teamprüfung</p></div><div class="h35-art" role="img" aria-label="Basketball, Taktik und Statistiken"></div>`;
   shell.insertBefore(wrap,shell.firstChild);
   return wrap;
 }
@@ -117,6 +117,7 @@ function ensureTabs(){
     ['spiel','Spiel','Auswahl'],
     ['uebersicht','Übersicht','Spiele & Tabelle'],
     ['vergleich','Vergleichsstatistik','Werte & Top-Listen'],
+    ['ligavergleich','Ligavergleich','Liga & Struktur'],
     ['report','Report','Prognose & Scouting'],
     ['coach','Coach','Ziele & Szenario'],
     ['daten','Daten','Import & Verwaltung']
@@ -132,6 +133,7 @@ function showTab(tab,save){
     spiel:pickGroupNodes(),
     uebersicht:overviewGroupNodes(),
     vergleich:compareGroupNodes(),
+    ligavergleich:[q('league-compare-v410')].filter(Boolean),
     report:detailGroupNodes(),
     coach:coachGroupNodes(),
     daten:manageGroupNodes()
@@ -141,6 +143,7 @@ function showTab(tab,save){
   (map[tab]||[]).forEach(el=>{hideNode(el,false); if(el.matches('details')) el.open=true;});
   qa('.h35-tab').forEach(b=>b.classList.toggle('is-active',b.dataset.tab===tab));
   document.body.dataset.h35Tab=tab;
+  document.dispatchEvent(new Event('coach-league-v410-render'));
   if(save) try{localStorage.setItem('coachApp35Tab',tab);}catch(_e){}
 }
 

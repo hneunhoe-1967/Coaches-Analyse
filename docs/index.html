@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Henriks Analyse-App für Coaches</title>
+<title>Henriks Analyse-App für Coaches · Version 4.10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@ select:disabled{opacity:.55}
 #admin-detail .admin-table th,#admin-detail .admin-table td{padding:7px 9px}
 @media (max-width:650px){#admin-detail .admin-table th,#admin-detail .admin-table td{padding:6px;font-size:12px}}
 
-/* Version 3.2 Scouting Report */
+/* Version 4.10 Scouting Report */
 .scout-launch{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 22px}
 .scout-launch button,.scout-print{background:var(--own);color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:600}
 .scout-launch span,.scout-small{font-size:13px;color:var(--muted)}
@@ -288,7 +288,7 @@ select:disabled{opacity:.55}
   <small id="local-info">Lokale Speicherung mit IndexedDB. Import ohne Freigabe gesperrt; ausschließlich mitgelieferte Testdaten verwenden.</small>
 </section></div>
 <section id="data-admin" class="data-admin" hidden aria-labelledby="admin-title">
-  <h2 id="admin-title">Datenverwaltung · Version 4.9</h2>
+  <h2 id="admin-title">Datenverwaltung · Version 4.10</h2>
   <p class="sec-sub">Prüfe je Mannschaft die Datenabdeckung. Ein manuell importierter Kader wird ausschließlich in diesem Browser gespeichert.</p>
   <div class="admin-counters" id="admin-counters" aria-live="polite"></div>
   <div class="admin-actions">
@@ -453,7 +453,9 @@ select:disabled{opacity:.55}
   </section>
 </main>
 
+<section id="league-compare-v410" class="v410-panel h35-tab-hide" aria-labelledby="v410-title"><h2 id="v410-title">Ligavergleich · Version 4.10</h2><div id="v410-content"></div></section>
 <footer class="wrap foot-main">
+  <p>Coaches-Analyse · Version 4.10</p>
   <p id="quelle-info"></p>
   <p id="coverage"></p>
   <p id="hinweise"></p>
@@ -783,6 +785,7 @@ function render(){
     $('analysis-grid').hidden = !state.opp;
     if (state.opp){ renderCompare(); renderLeaders(); }
   }
+  document.dispatchEvent(new Event('coach-league-v410-render'));
 }
 
 function selectOpp(id, scroll){
@@ -1172,21 +1175,21 @@ $('central-start').disabled=true;
 if(sessionStorage.getItem('coach-unlocked')==='1')activate();
 </script>
 <script src="scouting-report.js"></script>
-<script src="scouting-ui.js"></script>
-<script src="scouting-v33.js"></script>
-<script src="ux-v34.js"></script>
-<script src="ux-v35.js"></script>
-<script src="prognose-v357.js"></script>
-<script src="coachziele-v357.js"></script>
-<script src="coach-szenario-v358.js"></script>
+<script src="scouting-ui.js?v=410"></script>
+<script src="scouting-v33.js?v=410"></script>
+<script src="ux-v34.js?v=410"></script>
+<script src="ux-v35.js?v=410"></script>
+<script src="prognose-v357.js?v=410"></script>
+<script src="coachziele-v357.js?v=410"></script>
+<script src="coach-szenario-v358.js?v=410"></script>
 <link rel="stylesheet" href="logout-v359.css">
 <script src="logout-v359.js"></script>
 <link rel="stylesheet" href="ux-v3511.css">
-<script src="ux-v3511.js"></script>
+<script src="ux-v3511.js?v=410"></script>
 <link rel="stylesheet" href="pdf-export-v3512.css">
-<script src="pdf-export-v3512.js"></script>
+<script src="pdf-export-v3512.js?v=410"></script>
 <link rel="stylesheet" href="game-analysis-v3514.css">
-<script src="game-analysis-v3514.js"></script>
+<script src="game-analysis-v3514.js?v=410"></script>
 
 
 <link rel="stylesheet" href="game-analysis-v3516.css">
@@ -1194,19 +1197,21 @@ if(sessionStorage.getItem('coach-unlocked')==='1')activate();
 <link rel="stylesheet" href="coach-prep-v3517.css">
 
 <link rel="stylesheet" href="coach-prep-v3518.css">
-<script src="coach-prep-v3518.js"></script>
+<script src="coach-prep-v3518.js?v=410"></script>
 <script src="teamstat-import-v3519.js"></script>
 <script src="fixes-v3520.js"></script>
 <script src="probs-table-import-v3522.js"></script>
 <link rel="stylesheet" href="team-detail-v3524.css">
 <script src="team-detail-v3524.js"></script>
 <link rel="stylesheet" href="data-audit-v36.css">
-<script src="data-audit-v36.js"></script>
+<script src="data-audit-v36.js?v=410"></script>
 <link rel="stylesheet" href="advanced-kpis-v37.css?v=37">
-<script src="advanced-kpis-v37.js?v=37"></script>
+<script src="advanced-kpis-v37.js?v=410"></script>
 <link rel="stylesheet" href="player-profiles-v48.css?v=48">
-<script src="player-profiles-v48.js?v=48"></script>
+<script src="player-profiles-v48.js?v=410"></script>
 <link rel="stylesheet" href="kpi-help-v49.css?v=49">
 <script src="kpi-help-v49.js?v=49"></script>
+<link rel="stylesheet" href="league-compare-v410.css?v=410">
+<script src="league-compare-v410.js?v=410"></script>
 </body>
 </html>

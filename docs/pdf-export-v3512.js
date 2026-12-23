@@ -100,8 +100,8 @@
       @media(max-width:600px){.leader-grid,.scout-cols {grid-template-columns:1fr;}}
     `;
     return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${clean(name)} – ${clean(matchup.own)} gegen ${clean(matchup.opp)}</title><style>${css}</style></head>
-      <body><div class="toolbar"><span>PDF-Vorschau · Version 3.5.13</span><button type="button" class="pdf-preview-print" onclick="window.print()">Drucken / als PDF sichern</button></div>
-      <h1>${clean(name)}</h1><div class="meta">Henriks Analyse-App für Coaches · Version 3.5.13<br>${clean(matchup.own)} gegen ${clean(matchup.opp)} · Saison ${clean(matchup.season)} · Datenstand ${clean(matchup.stand)}</div>
+      <body><div class="toolbar"><span>PDF-Vorschau · Version 4.10</span><button type="button" class="pdf-preview-print" onclick="window.print()">Drucken / als PDF sichern</button></div>
+      <h1>${clean(name)}</h1><div class="meta">Henriks Analyse-App für Coaches · Version 4.10<br>${clean(matchup.own)} gegen ${clean(matchup.opp)} · Saison ${clean(matchup.season)} · Datenstand ${clean(matchup.stand)}</div>
       ${parts.map(p=>`<div class="section">${p}</div>`).join('')}
       <footer>Lokale Datenbasis. Statistiken und Modellannahmen auf Aktualität prüfen. Prognosen sind keine kalibrierten Wahrscheinlichkeiten.</footer></body></html>`;
   }
