@@ -1,4 +1,4 @@
-/* Arena UI, scoped to version 4.10. */
+/* Arena UI, scoped to version 4.11. */
 body.h35-active #h35-tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 body.h35-active #h35-tabs .h35-tab{flex-direction:column;gap:3px;min-height:56px;padding:8px 4px;overflow-wrap:anywhere}
 @media(max-width:850px){body.h35-active #h35-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -54,3 +54,13 @@ body.h35-active .v410-light.neutral{color:#efc56b}
 #v410-master-import input[type=file]{max-width:100%}
 #v410-master-import button{margin:5px 5px 5px 0}
 @media(max-width:600px){.v410-context{grid-template-columns:1fr}.v410-panel{margin:8px}.v410-bar-row{gap:6px;grid-template-columns:minmax(95px,1.25fr) minmax(25px,1fr) minmax(62px,.7fr)}.v410-value,.v410-label{font-size:.88em}}
+.v411-ampel{appearance:none;display:inline-block;background:transparent;border:0;text-align:right;font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
+.v411-ampel:hover,.v411-ampel:focus-visible{text-decoration:underline}
+.v411-dialog{width:min(720px,92vw);max-height:85dvh;overflow:auto;background:var(--surface,#141d27);color:var(--ink,#dce5ef);border:1px solid var(--line,#34495e);border-radius:16px;padding:20px;box-shadow:0 12px 50px #0007}
+.v411-dialog::backdrop{background:#0009}
+.v411-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:inherit}
+.v411-dialog h3{margin:0}.v411-dialog dd{margin:0 0 12px;line-height:1.45;overflow-wrap:anywhere}.v411-dialog dt{font-weight:bold;margin:8px 0 3px}
+.v411-rating{border:1px solid var(--line);border-left:4px solid #d8a65d;padding:12px;border-radius:8px}.v411-rating.good{border-left-color:#80d2a0}.v411-rating.bad{border-left-color:#ff9797}
+.v411-rating dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.v411-rating dt,.v411-rating dd{margin:0}.v411-rating dd{text-align:right}
+.v411-positions{border:1px solid var(--line);padding:14px;border-radius:12px}.v411-positions select{max-width:100%}
+.v411-edit label{display:block;margin:10px 0}.v411-edit select,.v411-edit input{max-width:100%}.v411-edit input[type=text]{width:100%}
